@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Song Lyrics Prompt Generator</title>
+<style>
+  :root {
+    --bg: #0f1020;
+    --panel: #1a1b35;
+    --panel-2: #242647;
+    --accent: #7c5cff;
+    --accent-hover: #9478ff;
+    --text: #eaeaf2;
+    --text-dim: #9a9ab8;
+    --border: #2e3060;
+    --chip-bg: #242647;
+    --chip-active: #7c5cff;
+    --success: #2fd97e;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #0f1020 0%, #1a1235 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 16px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+
+  h1 {
+    margin: 0 0 8px 0;
+    font-size: 2.2rem;
+    background: linear-gradient(90deg, #7c5cff, #ff6fb5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    color: var(--text-dim);
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 12px 0;
+    color: var(--text);
+  }
+
+  .section-hint {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    margin: 0 0 14px 0;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chip {
+    background: var(--chip-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+
+  .chip:hover {
+    border-color: var(--accent);
+  }
+
+  .chip.active {
+    background: var(--chip-active);
+    border-color: var(--accent);
+    color: white;
+  }
+
+  .language-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .language-row .chip {
+    flex: 1;
+    text-align: center;
+    min-width: 120px;
+  }
+
+  select, textarea, input[type="text"] {
+    width: 100%;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    font-family: inherit;
+  }
+
+  select:focus, textarea:focus, input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 70px;
+  }
+
+  .btn {
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    width: 100%;
+  }
+
+  .btn:hover { background: var(--accent-hover); }
+
+  .btn-secondary {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+  }
+
+  .output-card {
+    display: none;
+  }
+
+  .output-card.visible {
+    display: block;
+  }
+
+  pre {
+    background: #0a0b1a;
+    border: 1px solid var(--border);
+    padding: 18px;
+    border-radius: 12px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #d8d8e8;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+
+  .output-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    background: var(--success);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 10px;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.2s, transform 0.2s;
+    pointer-events: none;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .counter {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-left: 6px;
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.6rem; }
+    .card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <h1>🎵 Song Lyrics Prompt Generator</h1>
+    <p class="subtitle">Craft a perfect prompt — paste it into Claude or ChatGPT to get your lyrics.</p>
+  </header>
+
+  <!-- Language -->
+  <div class="card">
+    <h2 class="section-title">🌐 Language</h2>
+    <div class="language-row" id="language-chips">
+      <div class="chip" data-value="Hindi">Hindi</div>
+      <div class="chip active" data-value="English">English</div>
+      <div class="chip" data-value="Hinglish (mix)">Hinglish (mix)</div>
+    </div>
+  </div>
+
+  <!-- Core Genre -->
+  <div class="card">
+    <h2 class="section-title">🎵 Core Genre</h2>
+    <p class="section-hint">Pick one primary genre.</p>
+    <select id="genre">
+      <option value="">-- Select a genre --</option>
+      <option value="Pop">Pop</option>
+      <option value="Rock">Rock</option>
+      <option value="Indie">Indie</option>
+      <option value="Hip-hop / Rap">Hip-hop / Rap</option>
+      <option value="R&B / Soul">R&B / Soul</option>
+      <option value="EDM / Dance">EDM / Dance</option>
+      <option value="House / Techno">House / Techno</option>
+      <option value="Jazz">Jazz</option>
+      <option value="Blues">Blues</option>
+      <option value="Country">Country</option>
+      <option value="Folk / Acoustic">Folk / Acoustic</option>
+      <option value="Classical">Classical</option>
+      <option value="Metal">Metal</option>
+      <option value="Punk">Punk</option>
+      <option value="Reggae">Reggae</option>
+      <option value="Latin">Latin</option>
+      <option value="K-pop">K-pop</option>
+      <option value="Bollywood / Filmi">Bollywood / Filmi</option>
+    </select>
+  </div>
+
+  <!-- Production / Sound Style -->
+  <div class="card">
+    <h2 class="section-title">🎛️ Production / Sound Style <span class="counter" id="prod-counter"></span></h2>
+    <p class="section-hint">Select any that apply.</p>
+    <div class="chips" id="production-chips">
+      <div class="chip" data-value="Acoustic">Acoustic</div>
+      <div class="chip" data-value="Lo-fi">Lo-fi</div>
+      <div class="chip" data-value="Orchestral">Orchestral</div>
+      <div class="chip" data-value="Electronic">Electronic</div>
+      <div class="chip" data-value="Synth-heavy">Synth-heavy</div>
+      <div class="chip" data-value="Minimal">Minimal</div>
+      <div class="chip" data-value="Retro / 90s vibe">Retro / 90s vibe</div>
+      <div class="chip" data-value="Vintage">Vintage</div>
+      <div class="chip" data-value="Futuristic">Futuristic</div>
+    </div>
+  </div>
+
+  <!-- Mood -->
+  <div class="card">
+    <h2 class="section-title">🎭 Mood <span class="counter" id="mood-counter"></span></h2>
+    <p class="section-hint">Select one or two dominant moods.</p>
+    <div class="chips" id="mood-chips">
+      <div class="chip" data-value="Romantic">Romantic</div>
+      <div class="chip" data-value="Sad / Heartbreak">Sad / Heartbreak</div>
+      <div class="chip" data-value="Happy / Feel-good">Happy / Feel-good</div>
+      <div class="chip" data-value="Party / Celebration">Party / Celebration</div>
+      <div class="chip" data-value="Motivational / Inspirational">Motivational / Inspirational</div>
+      <div class="chip" data-value="Angry / Rebel">Angry / Rebel</div>
+      <div class="chip" data-value="Chill / Relaxed">Chill / Relaxed</div>
+      <div class="chip" data-value="Nostalgic">Nostalgic</div>
+      <div class="chip" data-value="Dreamy">Dreamy</div>
+      <div class="chip" data-value="Spiritual / Devotional">Spiritual / Devotional</div>
+    </div>
+  </div>
+
+  <!-- Vocal Style -->
+  <div class="card">
+    <h2 class="section-title">🎤 Vocal & Delivery Style <span class="counter" id="vocal-counter"></span></h2>
+    <p class="section-hint">Select any that apply.</p>
+    <div class="chips" id="vocal-chips">
+      <div class="chip" data-value="Male vocal">Male vocal</div>
+      <div class="chip" data-value="Female vocal">Female vocal</div>
+      <div class="chip" data-value="Duet">Duet</div>
+      <div class="chip" data-value="Chorus-heavy">Chorus-heavy</div>
+      <div class="chip" data-value="Rap verses + sung chorus">Rap verses + sung chorus</div>
+      <div class="chip" data-value="Spoken word">Spoken word</div>
+      <div class="chip" data-value="Auto-tuned">Auto-tuned</div>
+      <div class="chip" data-value="Raw / Unplugged">Raw / Unplugged</div>
+    </div>
+  </div>
+
+  <!-- Use Case -->
+  <div class="card">
+    <h2 class="section-title">📱 Use Case / Platform</h2>
+    <select id="useCase">
+      <option value="">-- Select a use case (optional) --</option>
+      <option value="Instagram reel song">Instagram reel song</option>
+      <option value="YouTube intro song">YouTube intro song</option>
+      <option value="Background / ambient">Background / ambient</option>
+      <option value="Wedding song">Wedding song</option>
+      <option value="Breakup song">Breakup song</option>
+      <option value="Festival (Diwali, Holi, Christmas)">Festival (Diwali, Holi, Christmas)</option>
+      <option value="Devotional morning song">Devotional morning song</option>
+      <option value="Viral TikTok-style hook">Viral TikTok-style hook</option>
+    </select>
+  </div>
+
+  <!-- Theme -->
+  <div class="card">
+    <h2 class="section-title">🔥 Theme of the Song</h2>
+    <p class="section-hint">What is the song about? (e.g., "A long-distance friendship", "Overcoming self-doubt", "Monsoon memories of Mumbai")</p>
+    <textarea id="theme" placeholder="Describe the theme or story you want the lyrics to explore..."></textarea>
+  </div>
+
+  <!-- Additional Notes -->
+  <div class="card">
+    <h2 class="section-title">📝 Additional Notes (optional)</h2>
+    <p class="section-hint">Any specific words, phrases, references, or constraints you want included?</p>
+    <textarea id="notes" placeholder="e.g., include the phrase 'tere bina', reference rainy nights, keep it under 2 minutes long..."></textarea>
+  </div>
+
+  <!-- Generate Button -->
+  <button class="btn" id="generateBtn">✨ Generate Prompt</button>
+
+  <!-- Output -->
+  <div class="card output-card" id="outputCard">
+    <h2 class="section-title">📜 Your Prompt</h2>
+    <p class="section-hint">Copy this and paste into Claude or ChatGPT to get your lyrics.</p>
+    <pre id="promptText"></pre>
+    <div class="output-actions">
+      <button class="btn-secondary" id="copyBtn">📋 Copy to Clipboard</button>
+      <a class="btn-secondary" id="claudeLink" href="#" target="_blank">↗ Open Claude</a>
+      <a class="btn-secondary" id="chatgptLink" href="#" target="_blank">↗ Open ChatGPT</a>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+<script>
+  // ===== Chip multi-select logic =====
+  function setupChips(containerId, { single = false, max = null, counterId = null } = {}) {
+    const container = document.getElementById(containerId);
+    const chips = container.querySelectorAll('.chip');
+    const counter = counterId ? document.getElementById(counterId) : null;
+
+    function updateCounter() {
+      if (!counter) return;
+      const selected = container.querySelectorAll('.chip.active').length;
+      counter.textContent = selected > 0 ? `(${selected} selected)` : '';
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        if (single) {
+          chips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+        } else {
+          if (chip.classList.contains('active')) {
+            chip.classList.remove('active');
+          } else {
+            if (max) {
+              const activeCount = container.querySelectorAll('.chip.active').length;
+              if (activeCount >= max) {
+                // remove the oldest selection
+                const first = container.querySelector('.chip.active');
+                if (first) first.classList.remove('active');
+              }
+            }
+            chip.classList.add('active');
+          }
+        }
+        updateCounter();
+      });
+    });
+    updateCounter();
+  }
+
+  setupChips('language-chips', { single: true });
+  setupChips('production-chips', { counterId: 'prod-counter' });
+  setupChips('mood-chips', { max: 2, counterId: 'mood-counter' });
+  setupChips('vocal-chips', { counterId: 'vocal-counter' });
+
+  // ===== Collect selections =====
+  function getSelectedChips(containerId) {
+    const container = document.getElementById(containerId);
+    return Array.from(container.querySelectorAll('.chip.active')).map(c => c.dataset.value);
+  }
+
+  // ===== Build the prompt =====
+  function buildPrompt() {
+    const language = getSelectedChips('language-chips')[0] || 'English';
+    const genre = document.getElementById('genre').value;
+    const production = getSelectedChips('production-chips');
+    const mood = getSelectedChips('mood-chips');
+    const vocal = getSelectedChips('vocal-chips');
+    const useCase = document.getElementById('useCase').value;
+    const theme = document.getElementById('theme').value.trim();
+    const notes = document.getElementById('notes').value.trim();
+
+    const lines = [];
+
+    lines.push("You are an expert songwriter. Write original song lyrics based on the following specifications.");
+    lines.push("");
+    lines.push("## Specifications");
+    lines.push("");
+    lines.push(`- **Language:** ${language}`);
+    if (genre) lines.push(`- **Core Genre:** ${genre}`);
+    if (production.length) lines.push(`- **Production / Sound Style:** ${production.join(', ')}`);
+    if (mood.length) lines.push(`- **Mood:** ${mood.join(', ')}`);
+    if (vocal.length) lines.push(`- **Vocal & Delivery Style:** ${vocal.join(', ')}`);
+    if (useCase) lines.push(`- **Use Case / Platform:** ${useCase}`);
+    if (theme) lines.push(`- **Theme:** ${theme}`);
+
+    if (notes) {
+      lines.push("");
+      lines.push("## Additional Notes");
+      lines.push(notes);
+    }
+
+    lines.push("");
+    lines.push("## Structure");
+    lines.push("Use this structure with clearly labeled sections:");
+    lines.push("- [Verse 1]");
+    lines.push("- [Pre-Chorus] (optional)");
+    lines.push("- [Chorus]");
+    lines.push("- [Verse 2]");
+    lines.push("- [Chorus]");
+    lines.push("- [Bridge]");
+    lines.push("- [Outro]");
+
+    lines.push("");
+    lines.push("## Requirements");
+    lines.push("1. Provide a song title at the top.");
+    lines.push("2. Make the lyrics emotionally resonant and culturally authentic.");
+    lines.push("3. Keep lines singable — match rhythm and syllable counts suitable for the chosen genre and mood.");
+    if (language === 'Hindi') {
+      lines.push("4. Use authentic Hindi expressions. Write in Devanagari script, and also provide a Roman/Latin transliteration below each section for singers.");
+    } else if (language === 'Hinglish (mix)') {
+      lines.push("4. Use natural Hinglish code-switching — don't force either language. Write Hindi words in Roman/Latin script so the whole song is readable to both Hindi and English speakers.");
+    } else {
+      lines.push("4. Use natural, contemporary English phrasing.");
+    }
+    lines.push("5. Output ONLY the lyrics with section labels — no explanations, no commentary.");
+
+    return lines.join('\n');
+  }
+
+  // ===== Generate button =====
+  const generateBtn = document.getElementById('generateBtn');
+  const outputCard = document.getElementById('outputCard');
+  const promptText = document.getElementById('promptText');
+  const claudeLink = document.getElementById('claudeLink');
+  const chatgptLink = document.getElementById('chatgptLink');
+
+  generateBtn.addEventListener('click', () => {
+    const prompt = buildPrompt();
+    promptText.textContent = prompt;
+    outputCard.classList.add('visible');
+
+    // Update deep-link URLs (these may or may not auto-fill depending on platform state,
+    // but they give the user a quick jump to the chat app)
+    const encoded = encodeURIComponent(prompt);
+    claudeLink.href = `https://claude.ai/new?q=${encoded}`;
+    chatgptLink.href = `https://chat.openai.com/?q=${encoded}`;
+
+    // Scroll to output
+    outputCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // ===== Copy to clipboard =====
+  const copyBtn = document.getElementById('copyBtn');
+  const toast = document.getElementById('toast');
+
+  function showToast(message, duration = 1800) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), duration);
+  }
+
+  // Fallback copy using a temporary textarea + execCommand (works in non-secure contexts)
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    let success = false;
+    try {
+      success = document.execCommand('copy');
+    } catch (e) {
+      success = false;
+    }
+    document.body.removeChild(ta);
+    return success;
+  }
+
+  copyBtn.addEventListener('click', async () => {
+    const text = promptText.textContent;
+
+    // Try modern clipboard API first (only works in secure contexts like https/localhost)
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('✓ Copied to clipboard!');
+        return;
+      } catch (err) {
+        // fall through to fallback
+      }
+    }
+
+    // Fallback for non-secure contexts (file://, http://)
+    if (fallbackCopy(text)) {
+      showToast('✓ Copied to clipboard!');
+    } else {
+      // Last resort — select the prompt text so user can Cmd+C manually
+      const range = document.createRange();
+      range.selectNodeContents(promptText);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      showToast('Selected — press ⌘C to copy', 2500);
+    }
+  });
+</script>
+
+</body>
+</html>
