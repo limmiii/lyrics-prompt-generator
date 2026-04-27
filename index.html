@@ -486,6 +486,95 @@
     margin-top: 16px;
   }
 
+  /* ===== Output sub-sections (Lyrics + Suno) ===== */
+  .output-section {
+    margin-top: 8px;
+  }
+
+  .output-section + .output-section {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border-strong);
+  }
+
+  .output-subhead {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Grotesk', 'Inter', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+
+  .output-subhint {
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    margin-bottom: 12px;
+  }
+
+  .suno-style-pre {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(6, 182, 212, 0.04));
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    color: #e0f7ee;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    max-height: none;
+  }
+
+  .style-meta {
+    font-size: 0.74rem;
+    color: var(--text-dimmer);
+    margin-top: 6px;
+    font-variant-numeric: tabular-nums;
+    transition: color 0.2s;
+  }
+
+  .style-meta.over-limit {
+    color: #f43f5e;
+    font-weight: 600;
+  }
+
+  /* ===== Style suggestion chips ===== */
+  .style-chips {
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .chip.style-chip {
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    padding: 5px 11px;
+    letter-spacing: -0.01em;
+    font-weight: 500;
+  }
+
+  .chip.style-chip.active {
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 2px 12px rgba(16, 185, 129, 0.35);
+  }
+
+  .chip.style-chip.active::before {
+    background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+    opacity: 1;
+  }
+
+  .how-it-works {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.84rem;
+    color: var(--text-dim);
+    margin-bottom: 18px;
+    line-height: 1.6;
+  }
+
+  .how-it-works strong { color: var(--text); font-weight: 600; }
+
   /* ===== Toast ===== */
   .toast {
     position: fixed;
@@ -601,8 +690,8 @@
       <span class="badge-dot"></span>
       Phase 1 · JioAIPhotos × Song-based Memories
     </div>
-    <h1>Design a song.<br><span class="highlight">Generate the lyrics.</span></h1>
-    <p class="subtitle">Craft precise prompts for Hindi & English song lyrics. Tune category, mood, vocal style, and themes — paste straight into Claude or ChatGPT.</p>
+    <h1>Plan your song.<br><span class="highlight">Get lyrics &amp; style.</span></h1>
+    <p class="subtitle">Pick the vibe, themes, and vocal you want. We&rsquo;ll build a Claude-ready lyrics prompt and a Suno-ready style line — paste, generate, done.</p>
   </header>
 
   <!-- Language -->
@@ -652,25 +741,26 @@
     <p class="section-hint">Optional — pick a primary musical genre.</p>
     <select id="genre">
       <option value="">— Select a genre —</option>
-      <option value="Bollywood / Filmi">Bollywood / Filmi</option>
-      <option value="Pop">Pop</option>
-      <option value="Rock">Rock</option>
-      <option value="Indie">Indie</option>
-      <option value="Hip-hop / Rap">Hip-hop / Rap</option>
-      <option value="R&B / Soul">R&B / Soul</option>
-      <option value="EDM / Dance">EDM / Dance</option>
-      <option value="House / Techno">House / Techno</option>
-      <option value="Jazz">Jazz</option>
-      <option value="Blues">Blues</option>
-      <option value="Country">Country</option>
-      <option value="Folk / Acoustic">Folk / Acoustic</option>
-      <option value="Classical">Classical</option>
-      <option value="Metal">Metal</option>
-      <option value="Punk">Punk</option>
-      <option value="Reggae">Reggae</option>
-      <option value="Latin">Latin</option>
-      <option value="K-pop">K-pop</option>
+      <option value="Bollywood / Filmi">Bollywood / Filmi — Indian film soundtrack, lush orchestration, big hooks</option>
+      <option value="Pop">Pop — mainstream catchy, polished production, broad appeal</option>
+      <option value="Rock">Rock — guitar-driven, energetic, band-centric</option>
+      <option value="Indie">Indie — independent / alternative, lo-fi, intimate feel</option>
+      <option value="Hip-hop / Rap">Hip-hop / Rap — beat-driven, rhythmic vocals, urban</option>
+      <option value="R&B / Soul">R&B / Soul — smooth, vocal-led, emotional grooves</option>
+      <option value="EDM / Dance">EDM / Dance — electronic beats, drops, club energy</option>
+      <option value="House / Techno">House / Techno — repetitive electronic loops, four-on-the-floor</option>
+      <option value="Jazz">Jazz — improvisation, swing, brass and piano</option>
+      <option value="Blues">Blues — soulful 12-bar, melancholic guitar</option>
+      <option value="Country">Country — twangy, storytelling, acoustic & steel guitar</option>
+      <option value="Folk / Acoustic">Folk / Acoustic — stripped-down, organic, story-driven</option>
+      <option value="Classical">Classical — orchestral, formal composition, no beats</option>
+      <option value="Metal">Metal — heavy distorted guitars, aggressive, double bass</option>
+      <option value="Punk">Punk — fast, raw, rebellious 3-chord rock</option>
+      <option value="Reggae">Reggae — laid-back Jamaican groove, off-beat skank</option>
+      <option value="Latin">Latin — rhythmic salsa / bachata / reggaeton energy</option>
+      <option value="K-pop">K-pop — Korean pop, polished synth-pop with rap breaks</option>
     </select>
+    <p class="section-hint" style="margin-top:8px;font-size:0.8rem;">Tip: not sure? Leave blank — Suno will use the category&rsquo;s default sound.</p>
   </div>
 
   <!-- Production -->
@@ -699,9 +789,8 @@
     <div class="section-header">
       <span class="section-num">06</span>
       <h2 class="section-title">🎤 Vocal & Delivery Style</h2>
-      <span class="counter" id="vocal-counter"></span>
     </div>
-    <p class="section-hint">Select any that apply.</p>
+    <p class="section-hint">Pick one — this drives Suno&rsquo;s vocal output.</p>
     <div class="chips" id="vocal-chips">
       <div class="chip" data-value="Male vocal">Male vocal</div>
       <div class="chip" data-value="Female vocal">Female vocal</div>
@@ -750,14 +839,57 @@
   <div class="card output-card" id="outputCard">
     <div class="section-header">
       <span class="section-num">✓</span>
-      <h2 class="section-title">📜 Your Prompt is Ready</h2>
+      <h2 class="section-title">🚀 Your Outputs are Ready</h2>
     </div>
-    <p class="section-hint">Copy this and paste into Claude or ChatGPT to get your lyrics.</p>
-    <pre id="promptText"></pre>
-    <div class="output-actions">
-      <button class="btn-secondary" id="copyBtn">📋 Copy to Clipboard</button>
-      <button class="btn-secondary" id="openClaudeBtn">↗ Copy & Open Claude</button>
-      <button class="btn-secondary" id="openChatgptBtn">↗ Copy & Open ChatGPT</button>
+
+    <div class="how-it-works">
+      <strong>How it works — Suno path (no Claude needed):</strong>
+      1. Copy <strong>🎤 Suno Lyrics Prompt</strong> → paste in Suno&rsquo;s <em>Write Lyrics</em> box (200-char brief, Suno generates the lyrics).
+      2. Copy <strong>🎼 Suno Style</strong> → paste in Suno&rsquo;s <em>Styles</em> box.
+      3. Hit Generate in Suno.
+      <br><span style="color:var(--text-dimmer);">(Or use 📜 Lyrics Prompt with Claude for readable lyrics with transliteration — better for sharing/editing.)</span>
+    </div>
+
+    <!-- Lyrics Prompt section (readable, for Claude/ChatGPT) -->
+    <div class="output-section">
+      <div class="output-subhead">📜 Lyrics Prompt <span style="font-weight:400;color:var(--text-dim);font-size:0.82rem;">(for Claude / ChatGPT — readable lyrics with transliteration)</span></div>
+      <p class="output-subhint">Use this if you want to read, edit, or share the lyrics. Includes Devanagari + Roman transliteration for Hindi.</p>
+      <pre id="promptText"></pre>
+      <div class="output-actions">
+        <button class="btn-secondary" id="copyBtn">📋 Copy Prompt</button>
+        <button class="btn-secondary" id="openClaudeBtn">↗ Copy &amp; Open Claude</button>
+        <button class="btn-secondary" id="openChatgptBtn">↗ Copy &amp; Open ChatGPT</button>
+      </div>
+    </div>
+
+    <!-- Suno Lyrics Prompt section — 200-char brief for Suno's "Write Lyrics" box -->
+    <div class="output-section">
+      <div class="output-subhead">🎤 Suno Lyrics Prompt <span style="font-weight:400;color:var(--text-dim);font-size:0.82rem;">(for Suno&rsquo;s &ldquo;Write Lyrics&rdquo; box — 200 char limit)</span></div>
+      <p class="output-subhint">Paste in Suno&rsquo;s Write Lyrics prompt box. Suno&rsquo;s built-in AI generates lyrics matching this brief.</p>
+      <pre id="sunoLyricsText"></pre>
+      <div class="style-meta" id="sunoLyricsMeta"></div>
+      <div class="output-actions">
+        <button class="btn-secondary" id="copySunoLyricsBtn">📋 Copy Prompt</button>
+        <button class="btn-secondary" id="openSunoLyricsBtn">🎵 Copy &amp; Open Suno</button>
+      </div>
+    </div>
+
+    <!-- Suno Style section -->
+    <div class="output-section">
+      <div class="output-subhead">🎼 Suno Style <span style="font-weight:400;color:var(--text-dim);font-size:0.82rem;">(for Suno&rsquo;s &ldquo;Styles&rdquo; box)</span></div>
+      <p class="output-subhint">Live preview of the style string — Suno-formatted, comma-separated. Hard cap: 200 chars.</p>
+      <pre id="sunoStyleText" class="suno-style-pre"></pre>
+      <div class="style-meta" id="sunoStyleMeta"></div>
+
+      <p class="output-subhint" style="margin-top:18px;margin-bottom:10px;">
+        <strong style="color:var(--text);">Suggested style descriptors</strong> — tap to toggle. Active chips build the string above.
+      </p>
+      <div class="chips style-chips" id="style-chips"></div>
+
+      <div class="output-actions">
+        <button class="btn-secondary" id="copyStyleBtn">📋 Copy Style</button>
+        <button class="btn-secondary" id="openSunoBtn">🎵 Copy &amp; Open Suno</button>
+      </div>
     </div>
   </div>
 
@@ -1014,7 +1146,59 @@
 
   setupChips('language-chips', { single: true });
   setupChips('production-chips', { counterId: 'prod-counter' });
-  setupChips('vocal-chips', { counterId: 'vocal-counter' });
+  setupChips('vocal-chips', { single: true });
+
+  // ===== Genre → preselect Production chips =====
+  const GENRE_TO_PRODUCTION = {
+    'Bollywood / Filmi':  ['Orchestral'],
+    'Pop':                ['Synth-heavy', 'Minimal'],
+    'Rock':               ['Vintage'],
+    'Indie':              ['Lo-fi', 'Acoustic'],
+    'Hip-hop / Rap':      ['Electronic'],
+    'R&B / Soul':         ['Vintage'],
+    'EDM / Dance':        ['Electronic', 'Synth-heavy'],
+    'House / Techno':     ['Electronic', 'Synth-heavy'],
+    'Jazz':               ['Acoustic', 'Vintage'],
+    'Blues':              ['Acoustic', 'Vintage'],
+    'Country':            ['Acoustic'],
+    'Folk / Acoustic':    ['Acoustic', 'Minimal'],
+    'Classical':          ['Orchestral', 'Acoustic'],
+    'Metal':              ['Electronic'],
+    'Punk':               ['Minimal'],
+    'Reggae':             ['Vintage'],
+    'Latin':              ['Acoustic'],
+    'K-pop':              ['Synth-heavy', 'Electronic', 'Futuristic']
+  };
+
+  document.getElementById('genre').addEventListener('change', (e) => {
+    const genre = e.target.value;
+    const suggested = GENRE_TO_PRODUCTION[genre] || [];
+    const container = document.getElementById('production-chips');
+
+    // Reset all production chips
+    container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+
+    // Activate the genre's suggested production chips
+    suggested.forEach(tag => {
+      const chip = container.querySelector(`.chip[data-value="${tag}"]`);
+      if (chip) chip.classList.add('active');
+    });
+
+    // Update the counter
+    const count = container.querySelectorAll('.chip.active').length;
+    document.getElementById('prod-counter').textContent = count > 0 ? `${count} selected` : '';
+
+    if (genre && suggested.length) {
+      showToast(`✓ Sound style preselected for ${genre.split(' / ')[0]} — adjust freely`, 2200);
+      // Briefly highlight the production section so user notices the change
+      const prodCard = container.closest('.card');
+      if (prodCard) {
+        prodCard.style.transition = 'border-color 0.3s';
+        prodCard.style.borderColor = 'var(--accent)';
+        setTimeout(() => { prodCard.style.borderColor = ''; }, 1200);
+      }
+    }
+  });
 
   // ===== Progress tracking =====
   function updateProgress() {
@@ -1105,10 +1289,434 @@
     return lines.join('\n');
   }
 
+  // ===== Build Suno Lyrics Prompt — 200-char brief for Suno's "Write Lyrics" box =====
+  function buildSunoLyricsPrompt() {
+    const language = getSelectedChips('language-chips')[0] || 'English';
+    const category = selectedCategory;
+    if (!category) return '';
+
+    const cat = CATEGORIES[category];
+    const themes = getSelectedChips('theme-chips');
+    const genre = document.getElementById('genre').value;
+    const vocal = getSelectedChips('vocal-chips')[0];
+
+    // Category → short natural descriptor
+    const CAT_DESCRIPTOR = {
+      'Devotional':   'devotional bhajan',
+      'Celebration':  'celebration anthem',
+      'Travel':       'cinematic travel song',
+      'Friendship':   'feel-good friendship anthem',
+      'Motivational': 'anthemic motivational song',
+      'Universal':    'warm feel-good song'
+    };
+
+    // Tempo word
+    const TEMPO_WORD = {
+      'Devotional':   'slow',
+      'Celebration':  'upbeat',
+      'Travel':       'mid-tempo',
+      'Friendship':   'mid-tempo',
+      'Motivational': 'building',
+      'Universal':    'mid-tempo'
+    };
+
+    // Richer mood phrase (replaces single MOOD_WORD)
+    const MOOD_PHRASE = {
+      'Devotional':   'deeply reverent and meditative',
+      'Celebration':  'joyful and danceable',
+      'Travel':       'uplifting and cinematic',
+      'Friendship':   'warm and nostalgic',
+      'Motivational': 'building intensity, inspiring',
+      'Universal':    'warm, mood-neutral'
+    };
+
+    // Concrete imagery nouns per category
+    const CAT_IMAGERY = {
+      'Devotional':   'diyas, incense, folded hands',
+      'Celebration':  'dhol, fairy lights, dance floor',
+      'Travel':       'open road, mountains, golden hour',
+      'Friendship':   'group laughter, late nights, shared memories',
+      'Motivational': 'sunrise, finish line, breakthrough moment',
+      'Universal':    'warm light, simple moments, everyday joy'
+    };
+
+    // Use-case hint
+    const CAT_USECASE = {
+      'Devotional':   'for prayer and aarti moments',
+      'Celebration':  'for sangeet, parties, and dance floors',
+      'Travel':       'for road trips and travel reels',
+      'Friendship':   'for reunions and group memories',
+      'Motivational': 'for race-day and breakthrough moments',
+      'Universal':    'for everyday feel-good moments'
+    };
+
+    // Vocal qualifier per category
+    const VOCAL_ADJ = {
+      'Devotional':   'soulful',
+      'Celebration':  'energetic',
+      'Travel':       'expressive',
+      'Friendship':   'warm',
+      'Motivational': 'gritty',
+      'Universal':    'natural'
+    };
+
+    // Category-aware script hint for Hindi / Hinglish
+    const SCRIPT_HINT_HINDI = {
+      'Devotional':   'Romanized Hindi, simple devotional words.',
+      'Celebration':  'Romanized Hindi, fun catchy words.',
+      'Travel':       'Romanized Hindi, evocative words.',
+      'Friendship':   'Romanized Hindi, casual conversational words.',
+      'Motivational': 'Romanized Hindi, powerful direct words.',
+      'Universal':    'Romanized Hindi, simple everyday words.'
+    };
+
+    // Build descriptor with optional Bollywood prefix
+    let descriptor = CAT_DESCRIPTOR[cat.key] || 'song';
+    if (genre === 'Bollywood / Filmi') {
+      descriptor = 'Bollywood ' + descriptor;
+    }
+
+    // Language prefix
+    const langPrefix = language === 'Hindi' ? 'Hindi'
+                     : language === 'Hinglish (mix)' ? 'Hinglish'
+                     : '';
+
+    // Vocal — short form
+    let vocalShort = '';
+    if (vocal) {
+      const v = vocal.toLowerCase();
+      if (v.includes('female')) vocalShort = 'female vocal';
+      else if (v.includes('male')) vocalShort = 'male vocal';
+      else if (v.includes('duet')) vocalShort = 'duet';
+      else if (v.includes('chorus')) vocalShort = 'chorus-heavy';
+      else if (v.includes('rap')) vocalShort = 'rap + sung chorus';
+    }
+
+    // Helper: assemble prompt from a config of which slots to include
+    function assemble({ themesN, includeImagery, includeUseCase, includeVocalAdj, includeTempo }) {
+      const slots = [];
+
+      // 1. Subject
+      slots.push((langPrefix ? langPrefix + ' ' : '') + descriptor);
+
+      // 2. About <themes>
+      if (themes.length && themesN > 0) {
+        const topThemes = themes.slice(0, themesN).map(t => t.toLowerCase()).join(', ');
+        slots.push('about ' + topThemes);
+      }
+
+      // 3. Imagery
+      if (includeImagery && CAT_IMAGERY[cat.key]) {
+        slots.push('imagery of ' + CAT_IMAGERY[cat.key]);
+      }
+
+      // 4. Mood phrase
+      slots.push(MOOD_PHRASE[cat.key] || 'evocative');
+
+      // 5. Use-case
+      if (includeUseCase && CAT_USECASE[cat.key]) {
+        slots.push(CAT_USECASE[cat.key]);
+      }
+
+      // 6. Tempo + vocal
+      const tempoWord = TEMPO_WORD[cat.key] || 'mid-tempo';
+      if (vocalShort) {
+        const adj = (includeVocalAdj && VOCAL_ADJ[cat.key]) ? VOCAL_ADJ[cat.key] : '';
+        const vocalPiece = adj ? (adj + ' ' + vocalShort) : vocalShort;
+        slots.push(includeTempo ? (tempoWord + ', ' + vocalPiece) : vocalPiece);
+      } else if (includeTempo) {
+        slots.push(tempoWord + ' tempo');
+      }
+
+      let p = slots.join('; ');
+
+      // Script hint (Hindi/Hinglish only)
+      if (language === 'Hindi' || language === 'Hinglish (mix)') {
+        p += '. ' + (SCRIPT_HINT_HINDI[cat.key] || 'Romanized Hindi.');
+      } else if (!p.endsWith('.')) {
+        p += '.';
+      }
+      return p;
+    }
+
+    // Trim ladder — start full, drop slots in order until under 200
+    const ladder = [
+      { themesN: 3, includeImagery: true,  includeUseCase: true,  includeVocalAdj: true,  includeTempo: true  },
+      { themesN: 3, includeImagery: true,  includeUseCase: false, includeVocalAdj: true,  includeTempo: true  },
+      { themesN: 2, includeImagery: true,  includeUseCase: false, includeVocalAdj: true,  includeTempo: true  },
+      { themesN: 2, includeImagery: false, includeUseCase: false, includeVocalAdj: true,  includeTempo: true  },
+      { themesN: 2, includeImagery: false, includeUseCase: false, includeVocalAdj: false, includeTempo: true  },
+      { themesN: 2, includeImagery: false, includeUseCase: false, includeVocalAdj: false, includeTempo: false },
+      { themesN: 1, includeImagery: false, includeUseCase: false, includeVocalAdj: false, includeTempo: false }
+    ];
+
+    let prompt = '';
+    for (const cfg of ladder) {
+      prompt = assemble(cfg);
+      if (prompt.length <= 200) break;
+    }
+
+    // Last-resort hard cut at last comma/semicolon boundary
+    if (prompt.length > 200) {
+      const cut = prompt.slice(0, 200);
+      const lastSep = Math.max(cut.lastIndexOf(','), cut.lastIndexOf(';'));
+      prompt = lastSep > 80 ? cut.slice(0, lastSep) + '.' : cut;
+    }
+
+    return prompt;
+  }
+
+  // ===== Suno style tag catalog (Suno-native short descriptors) =====
+  const STYLE_TAGS = {
+    language: {
+      'Hindi':           ['hindi-vocals', 'desi-pop', 'hindi-lyrics'],
+      'English':         ['english-vocals'],
+      'Hinglish (mix)':  ['hinglish-vocals', 'desi-pop']
+    },
+    category: {
+      'Devotional': {
+        base: ['devotional', 'bhajan', 'spiritual'],
+        mood: ['reverent', 'meditative', 'sacred', 'soulful', 'serene'],
+        instruments: ['tabla', 'harmonium', 'bansuri', 'sitar', 'tanpura', 'temple-bells'],
+        tempo: 'slow-tempo'
+      },
+      'Celebration': {
+        base: ['celebration', 'party-anthem', 'festive'],
+        mood: ['joyful', 'high-energy', 'danceable', 'vibrant'],
+        instruments: ['dhol', 'shehnai', 'big-drums', 'brass-section', 'percussion-heavy'],
+        tempo: 'upbeat-tempo'
+      },
+      'Travel': {
+        base: ['cinematic', 'travel-anthem'],
+        mood: ['uplifting', 'epic', 'panoramic', 'wanderlust', 'soaring'],
+        instruments: ['acoustic-guitar', 'strings', 'piano', 'ambient-pads'],
+        tempo: 'mid-tempo'
+      },
+      'Friendship': {
+        base: ['feel-good', 'friendship-anthem'],
+        mood: ['warm', 'casual', 'sing-along', 'heartfelt'],
+        instruments: ['acoustic-guitar', 'bass', 'soft-drums', 'light-percussion'],
+        tempo: 'mid-tempo'
+      },
+      'Motivational': {
+        base: ['anthemic', 'motivational'],
+        mood: ['inspiring', 'rising-build', 'triumph', 'empowering', 'driven'],
+        instruments: ['orchestral-drums', 'strings', 'brass-stabs', 'piano'],
+        tempo: 'building-tempo'
+      },
+      'Universal': {
+        base: ['feel-good', 'mood-neutral'],
+        mood: ['warm', 'easy-listening', 'pleasant'],
+        instruments: ['soft-guitar', 'piano', 'light-percussion', 'gentle-strings'],
+        tempo: 'mid-tempo'
+      }
+    },
+    genre: {
+      'Bollywood / Filmi':  ['bollywood', 'filmi'],
+      'Pop':                ['pop'],
+      'Rock':               ['rock', 'guitar-driven'],
+      'Indie':              ['indie', 'alternative'],
+      'Hip-hop / Rap':      ['hip-hop', 'rap'],
+      'R&B / Soul':         ['rnb', 'soulful'],
+      'EDM / Dance':        ['edm', 'dance'],
+      'House / Techno':     ['house', 'four-on-floor'],
+      'Jazz':               ['jazz', 'swing'],
+      'Blues':              ['blues'],
+      'Country':            ['country', 'twangy'],
+      'Folk / Acoustic':    ['folk', 'acoustic'],
+      'Classical':          ['classical', 'orchestral'],
+      'Metal':              ['metal', 'heavy-distortion'],
+      'Punk':               ['punk', 'raw'],
+      'Reggae':             ['reggae', 'off-beat'],
+      'Latin':              ['latin'],
+      'K-pop':              ['kpop', 'synth-pop']
+    },
+    production: {
+      'Acoustic':           ['acoustic'],
+      'Lo-fi':              ['lofi', 'lo-fi-beats'],
+      'Orchestral':         ['full-orchestra', 'cinematic-strings'],
+      'Electronic':         ['electronic'],
+      'Synth-heavy':        ['synth-heavy'],
+      'Minimal':            ['minimal'],
+      'Retro / 90s vibe':   ['90s-retro'],
+      'Vintage':            ['vintage'],
+      'Futuristic':         ['futuristic']
+    },
+    vocal: {
+      'Male vocal':                  ['male-vocal'],
+      'Female vocal':                ['female-vocal'],
+      'Duet':                        ['duet'],
+      'Chorus-heavy':                ['chorus-heavy'],
+      'Rap verses + sung chorus':    ['rap-verses', 'sung-chorus'],
+      'Spoken word':                 ['spoken-word'],
+      'Auto-tuned':                  ['auto-tuned'],
+      'Raw / Unplugged':             ['raw', 'unplugged']
+    },
+    themeAccents: [
+      { match: /(wedding|sangeet|mehendi|haldi|baraat|reception|engagement|roka)/i, tag: 'wedding-sangeet' },
+      { match: /(aarti|pooja|temple|kirtan|bhajan|satsang|havan|chaturthi|navratri|janmashtami|ram navami|saraswati|lakshmi puja|shivratri)/i, tag: 'aarti-style' },
+      { match: /(diwali|holi|eid|christmas|raksha bandhan|karva chauth|lohri|makar sankranti|onam|pongal|baisakhi)/i, tag: 'festival-anthem' },
+      { match: /(beach|ocean|backwaters|cruise|ferry|scuba|snorkel)/i, tag: 'coastal-vibe' },
+      { match: /(mountain|snow|trek|himalaya|hill station|manali|ooty|shimla|summit|peak|skiing|paragliding)/i, tag: 'himalayan-vibe' },
+      { match: /(college|hostel|dorm|school friends|study group)/i, tag: 'college-pop' },
+      { match: /(reunion|childhood|nostalgic|old photos|year in review|grandparents|cousins)/i, tag: 'nostalgic' },
+      { match: /(marathon|race|sports|fitness|gym|weight loss|transformation|morning run)/i, tag: 'sports-anthem' },
+      { match: /(graduation|convocation|trophy|award|medal|scholarship|recognition|record broken)/i, tag: 'cinematic-build' }
+    ]
+  };
+
+  // ===== Helpers =====
+  function bpmMidpoint(bpmStr) {
+    const m = (bpmStr || '').match(/(\d+)\s*[–-]\s*(\d+)/);
+    if (!m) return 100;
+    return Math.round((parseInt(m[1], 10) + parseInt(m[2], 10)) / 2);
+  }
+
+  function dedup(arr) { return Array.from(new Set(arr)); }
+
+  // ===== Build defaults + pool of style chips =====
+  function buildStyleSuggestions() {
+    const language = getSelectedChips('language-chips')[0] || 'English';
+    const category = selectedCategory;
+    if (!category) return { selected: [], pool: [] };
+
+    const cat = CATEGORIES[category];
+    const catTags = STYLE_TAGS.category[cat.key];
+    const bpm = bpmMidpoint(cat.bpm);
+    const bpmTag = `${bpm}-bpm`;
+
+    const genre = document.getElementById('genre').value;
+    const production = getSelectedChips('production-chips');
+    const vocal = getSelectedChips('vocal-chips');
+    const themes = getSelectedChips('theme-chips');
+
+    // ===== DEFAULTS — auto-active, in good order for the style line =====
+    const selected = [];
+
+    // 1. Language
+    selected.push(STYLE_TAGS.language[language][0]);
+
+    // 2. Category base + tempo + bpm
+    selected.push(catTags.base[0]);
+    selected.push(catTags.tempo);
+    selected.push(bpmTag);
+
+    // 3. Vocal (primary tag)
+    if (vocal.length && STYLE_TAGS.vocal[vocal[0]]) {
+      selected.push(STYLE_TAGS.vocal[vocal[0]][0]);
+    }
+
+    // 4. Top 2 instruments
+    selected.push(catTags.instruments[0]);
+    if (catTags.instruments[1]) selected.push(catTags.instruments[1]);
+
+    // 5. Mood
+    selected.push(catTags.mood[0]);
+
+    // 6. Genre (primary tag)
+    if (genre && STYLE_TAGS.genre[genre]) {
+      selected.push(STYLE_TAGS.genre[genre][0]);
+    }
+
+    // 7. Production (primary tag for each picked)
+    production.forEach(p => {
+      if (STYLE_TAGS.production[p]) selected.push(STYLE_TAGS.production[p][0]);
+    });
+
+    // 8. Theme accent (max 1)
+    const themesJoined = themes.join(' | ');
+    for (const rule of STYLE_TAGS.themeAccents) {
+      if (rule.match.test(themesJoined)) { selected.push(rule.tag); break; }
+    }
+
+    // ===== POOL — selected + alternatives the user can toggle on =====
+    const poolSet = new Set(selected);
+
+    STYLE_TAGS.language[language].forEach(t => poolSet.add(t));
+    catTags.base.forEach(t => poolSet.add(t));
+    catTags.mood.forEach(t => poolSet.add(t));
+    catTags.instruments.forEach(t => poolSet.add(t));
+    poolSet.add(catTags.tempo);
+    poolSet.add(bpmTag);
+
+    if (genre && STYLE_TAGS.genre[genre]) {
+      STYLE_TAGS.genre[genre].forEach(t => poolSet.add(t));
+    }
+    production.forEach(p => {
+      if (STYLE_TAGS.production[p]) STYLE_TAGS.production[p].forEach(t => poolSet.add(t));
+    });
+    if (vocal.length && STYLE_TAGS.vocal[vocal[0]]) {
+      STYLE_TAGS.vocal[vocal[0]].forEach(t => poolSet.add(t));
+    }
+    STYLE_TAGS.themeAccents.forEach(rule => {
+      if (rule.match.test(themesJoined)) poolSet.add(rule.tag);
+    });
+
+    return { selected: dedup(selected), pool: Array.from(poolSet) };
+  }
+
+  // ===== Render style chips and live-update style line =====
+  const styleChipsContainer = document.getElementById('style-chips');
+
+  function renderStyleChips() {
+    styleChipsContainer.innerHTML = '';
+    const { selected, pool } = buildStyleSuggestions();
+    const selSet = new Set(selected);
+
+    // Selected first (in their default order), then alternatives
+    const ordered = [...selected, ...pool.filter(t => !selSet.has(t))];
+
+    ordered.forEach(tag => {
+      const chip = document.createElement('div');
+      chip.className = 'chip style-chip';
+      chip.dataset.value = tag;
+      chip.textContent = tag;
+      if (selSet.has(tag)) chip.classList.add('active');
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('active');
+        // Move active chips to the front so the order in the string stays clean
+        if (chip.classList.contains('active')) {
+          // Append before the first inactive chip
+          const firstInactive = styleChipsContainer.querySelector('.chip.style-chip:not(.active)');
+          if (firstInactive && chip !== firstInactive) {
+            styleChipsContainer.insertBefore(chip, firstInactive);
+          }
+        }
+        recomputeStyleLine();
+      });
+      styleChipsContainer.appendChild(chip);
+    });
+
+    recomputeStyleLine();
+  }
+
+  function recomputeStyleLine() {
+    const active = Array.from(styleChipsContainer.querySelectorAll('.chip.style-chip.active'))
+      .map(c => c.dataset.value);
+    const line = active.join(', ');
+    sunoStyleText.textContent = line;
+    const len = line.length;
+    sunoStyleMeta.textContent = `${len} / 200 chars` + (len > 200 ? ' — over limit, copy will be truncated' : '');
+    sunoStyleMeta.classList.toggle('over-limit', len > 200);
+  }
+
+  // Truncates the style at the last comma boundary that fits in 200 chars
+  function truncatedStyle() {
+    let text = sunoStyleText.textContent;
+    if (text.length <= 200) return text;
+    const cut = text.slice(0, 200);
+    const lastComma = cut.lastIndexOf(',');
+    return lastComma > 0 ? cut.slice(0, lastComma) : cut;
+  }
+
   // ===== Generate =====
   const generateBtn = document.getElementById('generateBtn');
   const outputCard = document.getElementById('outputCard');
   const promptText = document.getElementById('promptText');
+  const sunoStyleText = document.getElementById('sunoStyleText');
+  const sunoStyleMeta = document.getElementById('sunoStyleMeta');
+  const sunoLyricsText = document.getElementById('sunoLyricsText');
+  const sunoLyricsMeta = document.getElementById('sunoLyricsMeta');
 
   generateBtn.addEventListener('click', () => {
     if (!selectedCategory) {
@@ -1118,6 +1726,17 @@
     }
     const prompt = buildPrompt();
     promptText.textContent = prompt;
+
+    // Build the 200-char Suno lyrics brief
+    const sunoLyrics = buildSunoLyricsPrompt();
+    sunoLyricsText.textContent = sunoLyrics;
+    const sLen = sunoLyrics.length;
+    sunoLyricsMeta.textContent = `${sLen} / 200 chars` + (sLen > 200 ? ' — over limit' : '');
+    sunoLyricsMeta.classList.toggle('over-limit', sLen > 200);
+
+    // Build the suggestion chips + live style line
+    renderStyleChips();
+
     outputCard.classList.add('visible');
     outputCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
@@ -1144,8 +1763,7 @@
     return success;
   }
 
-  async function copyPrompt() {
-    const text = promptText.textContent;
+  async function copyText(text) {
     if (!text) return false;
     if (navigator.clipboard && window.isSecureContext) {
       try { await navigator.clipboard.writeText(text); return true; }
@@ -1154,30 +1772,91 @@
     return fallbackCopy(text);
   }
 
+  // Backward-compat wrapper
+  async function copyPrompt() {
+    return copyText(promptText.textContent);
+  }
+
+  function selectNodeFallback(node) {
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
   document.getElementById('copyBtn').addEventListener('click', async () => {
-    const ok = await copyPrompt();
+    const ok = await copyText(promptText.textContent);
     if (ok) {
-      showToast('✓ Copied to clipboard!');
+      showToast('✓ Prompt copied to clipboard!');
     } else {
-      const range = document.createRange();
-      range.selectNodeContents(promptText);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
+      selectNodeFallback(promptText);
       showToast('Selected — press ⌘C to copy', 2500, 'warn');
     }
   });
 
-  document.getElementById('openClaudeBtn').addEventListener('click', async () => {
-    const ok = await copyPrompt();
-    showToast(ok ? '✓ Copied! Opening Claude — paste with ⌘V' : '⚠️ Copy failed — select and copy manually', 2500, ok ? 'success' : 'warn');
-    setTimeout(() => window.open('https://claude.ai/new', '_blank', 'noopener'), 300);
+  document.getElementById('openClaudeBtn').addEventListener('click', () => {
+    // Open synchronously to preserve user gesture (else popup blockers fire)
+    window.open('https://claude.ai/new', '_blank', 'noopener');
+    copyText(promptText.textContent).then(ok => {
+      showToast(ok ? '✓ Copied! Paste in Claude with ⌘V' : '⚠️ Copy failed — select and copy manually', 2500, ok ? 'success' : 'warn');
+    });
   });
 
-  document.getElementById('openChatgptBtn').addEventListener('click', async () => {
-    const ok = await copyPrompt();
-    showToast(ok ? '✓ Copied! Opening ChatGPT — paste with ⌘V' : '⚠️ Copy failed — select and copy manually', 2500, ok ? 'success' : 'warn');
-    setTimeout(() => window.open('https://chatgpt.com/', '_blank', 'noopener'), 300);
+  document.getElementById('openChatgptBtn').addEventListener('click', () => {
+    window.open('https://chatgpt.com/', '_blank', 'noopener');
+    copyText(promptText.textContent).then(ok => {
+      showToast(ok ? '✓ Copied! Paste in ChatGPT with ⌘V' : '⚠️ Copy failed — select and copy manually', 2500, ok ? 'success' : 'warn');
+    });
+  });
+
+  document.getElementById('copySunoLyricsBtn').addEventListener('click', async () => {
+    const ok = await copyText(sunoLyricsText.textContent);
+    if (ok) {
+      showToast('✓ Suno Lyrics Prompt copied!');
+    } else {
+      selectNodeFallback(sunoLyricsText);
+      showToast('Selected — press ⌘C to copy', 2500, 'warn');
+    }
+  });
+
+  document.getElementById('openSunoLyricsBtn').addEventListener('click', () => {
+    // Open synchronously to preserve user gesture
+    window.open('https://suno.com/create', '_blank', 'noopener');
+    copyText(sunoLyricsText.textContent).then(ok => {
+      showToast(
+        ok ? '✓ Copied! In Suno: click "Write Lyrics" → paste in the prompt box → Suno generates the lyrics'
+           : '⚠️ Copy failed — select and copy manually',
+        3500,
+        ok ? 'success' : 'warn'
+      );
+    });
+  });
+
+  document.getElementById('copyStyleBtn').addEventListener('click', async () => {
+    const text = truncatedStyle();
+    const ok = await copyText(text);
+    if (ok) {
+      const wasTrunc = text.length < sunoStyleText.textContent.length;
+      showToast(wasTrunc ? `✓ Style copied (truncated to ${text.length} chars)` : '✓ Suno Style copied!');
+    } else {
+      selectNodeFallback(sunoStyleText);
+      showToast('Selected — press ⌘C to copy', 2500, 'warn');
+    }
+  });
+
+  document.getElementById('openSunoBtn').addEventListener('click', () => {
+    // Open synchronously to preserve user gesture (else popup blockers fire)
+    window.open('https://suno.com/create', '_blank', 'noopener');
+    const text = truncatedStyle();
+    copyText(text).then(ok => {
+      showToast(
+        ok ? '✓ Style copied! In Suno: Custom Mode → paste in "Styles" box → paste lyrics in Lyrics box'
+           : '⚠️ Copy failed — select the style and copy manually',
+        3500,
+        ok ? 'success' : 'warn'
+      );
+    });
   });
 </script>
 
